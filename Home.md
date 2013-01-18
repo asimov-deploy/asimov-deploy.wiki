@@ -13,7 +13,7 @@ Asimov Deploy consists of a centralized [[Deploy UI]] that aggregate information
 The Deploy UI is simple node web server that hosts a single page HTML web application. The Deploy UI require minimal config and setup to install as all it does is aggregate and delegate deploy agent functionality. It does not use any persisted storage. When the Deploy UI starts it does not know any agents yet. It will register agents in memory when agent heartbeats are received. 
 
 ## Deploy Agent
-Deploy Agents have a HTTP API that is used by the Deploy UI. The Deploy Agent also makes outgoing calls to the Deploy UI to notify state changes and other events of interest. When a user loads the deploy dashboard the Deploy UI web server will request a list of [[Deploy Units]] from all agents. Similarly when a user opens the select version dialog on a deploy unit a request is made to the specific agent requesting available versions for the specific deploy unit. Most of the functionality is thereby delegated to the deploy agent. To determine what can be deployed, what versions can deployed, how to deploy, the status of the deploy units, the deploy history, etc. is all controlled by the deploy agent. 
+Deploy Agents have a HTTP API that is used by the Deploy UI. The Deploy Agent also makes outgoing calls to the Deploy UI to notify state changes and other events of interest. When a user loads the deploy dashboard the Deploy UI web server will request a list of [[Deploy Units]] from all agents. Similarly when a user opens the select version dialog on a deploy unit a request is made to the specific agent requesting available versions for the specific deploy unit. Most of the functionality is thereby delegated to the deploy agent. To determine what can be deployed, current version, other versions that are available, how to deploy, the status of the deploy units, the deploy history, etc. is all controlled by the deploy agent. 
 
 ### Deploy Agent Configuration
 Deploy agents require one or more json configuration files that define what applications or web sites it can deploy, where new versions can be found, and how to deploy the specific deploy unit. 
@@ -55,4 +55,3 @@ Example:
 
 ### Deploy Agent Updater
 A optional feature is the deploy agent updater. That can be installed along side each deploy agent on each machine. The updater provides features for automatically updating the agent or just the agent config. This is very useful if you have many agents and you need to update all of them with a new agent build (that has some new feature for example) or just push out new agent config files. 
-
