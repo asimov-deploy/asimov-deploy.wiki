@@ -2,4 +2,5 @@
 * [[Getting Started]]
 * [[Deploy Units]]
 * [[Deploy Agents]]
+* [[Deploy UI]]
 * [[Screenshots]]
