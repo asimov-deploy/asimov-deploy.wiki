@@ -5,7 +5,7 @@ Asimov Deploy is a deploy tool that tries to make it easy to update applications
 See the page for quick start [[Getting Started]].
 
 # Architecture
-Asimov Deploy consists of a centralized Deploy UI that aggregate information from all the [[Deploy Agents]]. Deploy UI actions are always delegated to a specific deploy agent that perform the actual deployment locally on the machine where the deploy agent is installed.   
+Asimov Deploy consists of a centralized [[Deploy UI]] that aggregate information from all the [[Deploy Agents]]. Deploy UI actions are always delegated to a specific deploy agent that perform the actual deployment locally on the machine where the deploy agent is installed.   
 
 [[images/architecture-diagram1.png]] 
 
