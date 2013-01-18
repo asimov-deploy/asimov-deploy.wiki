@@ -53,6 +53,6 @@ Example:
 }
 ```
 
-## Deploy Agent Updater
+### Deploy Agent Updater
 A optional feature is the deploy agent updater. That can be installed along side each deploy agent on each machine. The updater provides features for automatically updating the agent or just the agent config. This is very useful if you have many agents and you need to update all of them with a new agent build (that has some new feature for example) or just push out new agent config files. 
 
