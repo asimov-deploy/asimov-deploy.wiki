@@ -1,4 +1,5 @@
 * [[Home]]
 * [[Getting Started]]
 * [[Deploy Units]]
+* [[Deploy Agents]]
 * [[Screenshots]]
