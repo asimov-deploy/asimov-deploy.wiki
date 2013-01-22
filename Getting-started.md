@@ -21,7 +21,7 @@ Rename config.example.json to config.json.
 Here you can change the default port, and the basic security settings. There is currently no other authentication than basic authentication. 
 
 ### Installing on Linux/Unix 
-The distribution contains a node_modules directly that is only usable on windows machines. If you are installing on linux, remove the node_modules directory and run *npm install*. 
+The distribution contains a node_modules directory that is only usable on windows machines. If you are installing on linux, remove the node_modules directory and run *npm install*. 
 
 ### Start the node.js server
 Open a console prompt in the installation directory. Run:
