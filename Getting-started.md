@@ -47,6 +47,32 @@ nssm install AsimovDeploy.UI
 The distribution zip file contains a zip file named Asimov.WinAgent-v*, extract this zip file to an installation folder on the machine where you wish to deploy applications. 
 
 ### Configuring the deploy agent
+The installation directory where you unziped the agent should contain a ConfigFiles folder containing a single file named config.empty.json. Rename this file to config.json. 
+
+Minimal config file: 
+```json
+{
+   "WebPort":                 21233, 
+   "DataFolder":              "Data",
+   "HeartbeatIntervalSeconds": 10,
+   "NodeFrontUrl":            "http://localhost:3333",
+   "ConfigVersion":           1,
+
+   "PackageSources":  {
+      "Builds":  { "Type": "FileSystem", "Uri": "file://some-file-share/drops" }
+    },
+
+   "Units" : [
+      {
+         "Name": "MyApp",
+         "Type": "WindowsService",
+
+         "PackageInfo": { "Source": "Builds" }
+      }
+   ]
+
+}
+```
 
 
 ### Running the deploy agent
@@ -54,5 +80,4 @@ The distribution zip file contains a zip file named Asimov.WinAgent-v*, extract 
 AsimovDeploy.WinAgent.exe install -username:Domain\username -password:somepassword
 ``` 
 This command should install the deploy agent as a windows service, username/password parameters are optional, if they are not supplied the service will run under Local System. If you only wish to run the agent in a console then just execute AsimovDeploy.WinAgent.exe without any parameters. 
-
 
