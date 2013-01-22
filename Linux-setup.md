@@ -64,4 +64,4 @@ restart)
 esac
 ```
 
-This script should on Xubuntu 11.10 (so most Debian-based systems) and CentOS 5.5 and you can control it via chkconfig or via: */etc/init.d/nodefrontapi start*, */etc/init.d/nodefrontapi stop*
+This script should work on Xubuntu 11.10 (so most Debian-based systems) and CentOS 5.5 and you can control it via chkconfig or via: */etc/init.d/nodefrontapi start*, */etc/init.d/nodefrontapi stop*
