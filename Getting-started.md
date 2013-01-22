@@ -6,7 +6,7 @@ Or clone git repository and build with powershell "./psake" in repository root. 
 The distribution zip contains another zip file that starts with the name AsimovDeploy.NodeFront. This zip file contains the Node.js web application that powers the Deploy UI. Extract this zip file to a folder of your choice. 
 
 ### Download node.js
-If you haven't yet, download and install node.js from [http://nodejs.org]
+If you haven't yet, download and install node.js from http://nodejs.org
 
 ### Configuration 
 Rename config.example.json to config.json. 
