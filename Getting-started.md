@@ -43,5 +43,16 @@ nssm install AsimovDeploy.UI
 ### Run as a deamon on Linux
 [[Linux Setup]]
 
+## Installing a Deploy Agent
+The distribution zip file contains a zip file named Asimov.WinAgent-v*, extract this zip file to an installation folder on the machine where you wish to deploy applications. 
 
- 
+### Configuring the deploy agent
+
+
+### Running the deploy agent
+```
+AsimovDeploy.WinAgent.exe install -username:Domain\username -password:somepassword
+``` 
+This command should install the deploy agent as a windows service, username/password parameters are optional, if they are not supplied the service will run under Local System. If you only wish to run the agent in a console then just execute AsimovDeploy.WinAgent.exe without any parameters. 
+
+
