@@ -32,9 +32,9 @@ Open a browser and navigate to the configured port (default 3333). The Deploy UI
 
 ### Run it as windows service
 Open an administrator console in the installation directory. Run:
-'''
+```
 nssm install AsimovDeploy.UI 
-'''
+```
 
 [[images/nssm.png]]
 Application: locate node.exe
