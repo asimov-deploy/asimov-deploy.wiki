@@ -10,13 +10,13 @@ If you haven't yet, download and install [http://nodejs.org](Node.js)
 
 ### Configuration 
 Rename config.example.json to config.json. 
-'''json
+```json
 {
    "username": "deploy",
    "password": "secret",
    "port": 3333
 }
-'''
+```
 
 Here you can change the default port, and the basic security settings. There is currently no other authentication than basic authentication. 
 
@@ -25,9 +25,9 @@ The distribution contains a node_modules directly that is only usable on windows
 
 ### Start the node.js server
 Open a console prompt in the installation directory. Run:
-'''
+```
 node server.js
-'''
+```
 Open a browser and navigate to the configured port (default 3333). The Deploy UI dashboard should be displayed with an empty table.
 
 ### Run it as windows service
