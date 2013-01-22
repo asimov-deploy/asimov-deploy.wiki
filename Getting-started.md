@@ -6,7 +6,7 @@ Or clone git repository and build with powershell "./psake" in repository root. 
 The distribution zip contains another zip file that starts with the name AsimovDeploy.NodeFront. This zip file contains the Node.js web application that powers the Deploy UI. Extract this zip file to a folder of your choice. 
 
 ### Download node.js
-If you haven't yet, download and install [http://nodejs.org](Node.js)
+If you haven't yet, download and install node.js from [http://nodejs.org]
 
 ### Configuration 
 Rename config.example.json to config.json. 
@@ -80,4 +80,3 @@ Minimal config file:
 AsimovDeploy.WinAgent.exe install -username:Domain\username -password:somepassword
 ``` 
 This command should install the deploy agent as a windows service, username/password parameters are optional, if they are not supplied the service will run under Local System. If you only wish to run the agent in a console then just execute AsimovDeploy.WinAgent.exe without any parameters. 
-
