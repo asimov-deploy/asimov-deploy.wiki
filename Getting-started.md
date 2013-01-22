@@ -37,10 +37,11 @@ nssm install AsimovDeploy.UI
 ```
 
 [[images/nssm.png]]
-Application: locate node.exe
-Options: Full path to server.js (should be in the root directory of the extracted NodeFront zip file). 
+* Application: locate node.exe
+* Options: Full path to server.js (should be in the root directory of the extracted NodeFront zip file). 
 
-
+### Run as a deamon on Linux
+[[Linux Setup]]
 
 
  
