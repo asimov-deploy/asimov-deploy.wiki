@@ -1,4 +1,4 @@
-## Installing the Deploy Web UI
+## Installing the Deploy UI
 
 - Install [node.js](http://nodejs.org/)
 - Open a command prompt and create a directory where you want to install the deploy ui web server.  
