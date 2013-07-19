@@ -45,7 +45,7 @@ nssm install AsimovDeploy.UI
 
 [[images/nssm.png]]
 * Application: locate node.exe
-* Options: Full path to server.js (should be in the root directory of the extracted NodeFront zip file). 
+* Options: Full path to app.js in the root directory of the installation (screenshot says server.js which is wrong). 
 
 ### Run as a service on Linux
 There  are many ways to run node as a service on Linux/unix systems, here are a few links:
