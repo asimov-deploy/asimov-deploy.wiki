@@ -1,37 +1,44 @@
-Download latest distribution package: http://code.google.com/p/asimov-deploy/downloads/list  
+## Installing the Deploy Web UI
 
-Or clone git repository and build with powershell "./psake" in repository root. Requires that node.js & npm is installed and in PATH. Build output will be found in directory build_artifacts\drop. 
+- Install [node.js](http://nodejs.org/)
+- Open a command prompt and create a directory where you want to install the deploy ui web server.  
+- Install via npm (node.js package module tool)
+ 
+```bash
+npm install asimov-deploy-ui 
+./node_modules/.bin/asimov-deploy-ui-init
+```
 
-## Installing the Deploy UI
-The distribution zip contains another zip file that starts with the name AsimovDeploy.NodeFront. This zip file contains the Node.js web application that powers the Deploy UI. Extract this zip file to a folder of your choice. 
+- Start the deploy ui web server
 
-### Download node.js
-If you haven't yet, download and install node.js from http://nodejs.org
+```bash
+node app.js
+```
 
-### Configuration 
-Rename config.example.json to config.json. 
-```json
+### Configuration
+Open the config.json file in the root of the installation directory.
+```json 
 {
-   "username": "deploy",
-   "password": "secret",
-   "port": 3333
+	"name": "Deploy UI",
+	"port": 3333,
+	"session-secret": "adssaer32t24f23423",
+	"enable-demo": false,
+	"auth-anonymous": false,
+	"auth-local": {
+		"users": [
+			{ "username": "deploy", "password": "secret" }
+		]
+	},
+	"auth-google": {
+		"emails": [ "some_user_email_change_this@gmail.com" ]
+	}
 }
 ```
+Here you can change port and authentication options. If you only want to use local users defined under "auth-local" remove the "auth-google" option. Likewise if you only want to use google accounts remove the "auth-local" property. Specify users or google account emails that should be allowed to use the deploy ui. 
 
-Here you can change the default port, and the basic security settings. There is currently no other authentication than basic authentication. 
-
-### Installing on Linux/Unix 
-The distribution contains a node_modules directory that is only usable on windows machines. If you are installing on linux, remove the node_modules directory and run *npm install*. 
-
-### Start the node.js server
-Open a console prompt in the installation directory. Run:
-```
-node server.js
-```
-Open a browser and navigate to the configured port (default 3333). The Deploy UI dashboard should be displayed with an empty table.
-
-### Run it as windows service
-Open an administrator console in the installation directory. Run:
+### Run as service on Windows
+- Download [NSSM](http://nssm.cc/)
+- Open an administrator console in the installation directory. Run:
 ```
 nssm install AsimovDeploy.UI 
 ```
@@ -40,8 +47,12 @@ nssm install AsimovDeploy.UI
 * Application: locate node.exe
 * Options: Full path to server.js (should be in the root directory of the extracted NodeFront zip file). 
 
-### Run as a deamon on Linux
-[[Linux Setup]]
+### Run as a service on Linux
+There  are many ways to run node as a service on Linux/unix systems, here are a few links:
+
+- [Run node.js as background deamon using forever](http://labs.telasocial.com/nodejs-forever-daemon/)
+- [init.d script for CentOS](https://gist.github.com/nariyu/1211413)
+- [Node.js as a service on Ubuntu](http://kvz.io/blog/2009/12/15/run-nodejs-as-a-service-on-ubuntu-karmic/)
 
 ## Installing a Deploy Agent
 The distribution zip file contains a zip file named Asimov.WinAgent-v*, extract this zip file to an installation folder on the machine where you wish to deploy applications. 
