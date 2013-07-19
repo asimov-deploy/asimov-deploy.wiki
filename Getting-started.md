@@ -9,7 +9,7 @@ npm install asimov-deploy-ui
 ./node_modules/.bin/asimov-deploy-ui-init
 ```
 
-- Start the deploy ui web server
+- Start the deploy web server
 
 ```bash
 node app.js
