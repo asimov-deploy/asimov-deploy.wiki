@@ -1,4 +1,3 @@
-
 The agents communicates with the central deploy server through a HTTP API. 
 
 1. First the agents needs to register with the deploy server, this is done through the heartbeat that 
@@ -18,4 +17,22 @@ The agents do this by regularly sending a heartbeat to **http://url.to.deploy.we
      "serverId": "some string" // optional, id of server in loadbalancer
   } 
 }
+```
+
+By sending this heartbeat the central deploy server will know that the agent exists. When a users views the deploy dashboard the deploy server will query all registered agents for their deploy units. 
+
+The agent must provide a HTTP url resource for **/units/list** which should return something like this:
+```json
+[
+  {
+    "name": "deploy unit name", // required
+    "url": "url to deploy unit, if it is a website", // optional
+    "version": "1.2.0", // current deployed version
+    "branch": "branch name for current deployed version", // optional
+    "status": "Running", // or "Stopped","Deploying","Deploy Failed","NA","NotFound","Starting",
+    "lastDeployed": "2 days ago", // optional
+    "hasDeployParameters": false, // optional
+    "actions": [ "Stop", "Start"] // optional
+  }
+]
 ```
