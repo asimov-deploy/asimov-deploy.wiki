@@ -52,27 +52,80 @@ The agents must also provide a HTTP GET resource at **/versions/{unitname}** tha
 
 The agents must also provide a HTTP POST resource at **//deploy/deploy** that should take a json document like this: 
 ```json
-[
-  {
-    "unitName": "name of unit to deploy", // required
-    "versionId": "id of version to deploy", // required
-    "userId": "some user id string", // optional
-    "userName": "some user name", // optional
-    "parameters": {  // optional, can be any json object
-    }
+{
+  "unitName": "name of unit to deploy", // required
+  "versionId": "id of version to deploy", // required
+  "userId": "some user id string", // optional
+  "userName": "some user name", // optional
+  "parameters": {  // optional, can be any json object
   }
-]
+}
 ```
 
 The agent can optionally provide a HTTP GET resource at **/deploylog/list/{unitName}** and return something like this:
 ```json
 [
-  "timestamp": "2013-05-10 12:05:20",
-  "version":  "1.2.3.0", 
-  "commit": "123123123", // optional
-  "branch": "master",  // optional
-  "status": "DeployFailed" // or "Success", 
-  "userId": "userId" // optional
-  "username": "username" // optional
+  {
+    "timestamp": "2013-05-10 12:05:20",
+    "version":  "1.2.3.0", 
+    "commit": "123123123", // optional
+    "branch": "master",  // optional
+    "status": "DeployFailed", // or "Success", 
+    "userId": "userId", // optional
+    "username": "username", // optional
+  }
+]
+```
+
+The agents can optionally provide a HTTP POST resource at **/loadbalancer/change** that should take a json document like this:
+```json
+{
+  "action": "disable", // or "enable"
+}
+```
+
+The agents can report back to the central deploy ui, via **/agent/event** (exposed by the central deploy server). 
+
+For example: 
+```json
+{
+  "eventName": "deployStarted",
+  "agentName": "SE1-WEBFRONT-01",
+  "unitName": "api.asimov-demo.com",
+  "version": "3.0.0",
+  "branch": "master"
+}
+```
+
+```json
+{
+  "eventName": "deployCompleted",
+  "agentName": "SE1-WEBFRONT-01",
+  "unitName": "api.asimov-demo.com",
+  "version": "3.0.0",
+  "branch": "master"
+}
+```
+
+
+```json
+{
+  "eventName": "deployFailed",
+  "agentName": "SE1-WEBFRONT-01",
+  "unitName": "api.asimov-demo.com",
+  "version": "3.0.0",
+  "branch": "master"
+}
+```
+
+The agents can send log events to **/agent/log** (exposed by the central deploy server)
+```json
+[
+  {
+    "agentName": "SE1-WEBFRONT-01",
+    "time": "04:05:21",
+    "level": "info",
+    "message": "Starting deploy... (just demo text, the actual deploy agent will output meaningfull deploy info)"
+  }
 ]
 ```
