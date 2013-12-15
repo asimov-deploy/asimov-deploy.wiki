@@ -1,4 +1,4 @@
-The agents communicates with the central deploy server through a HTTP API. 
+If you want to write your own deploy agent. This page documents the agent <--> server HTTP communication.
 
 1. First the agents needs to register with the deploy server, this is done through the heartbeat that 
 agents send to the central deploy server. 
