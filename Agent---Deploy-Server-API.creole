@@ -21,7 +21,7 @@ The agents do this by regularly sending a heartbeat to **http://url.to.deploy.we
 
 By sending this heartbeat the central deploy server will know that the agent exists. When a users views the deploy dashboard the deploy server will query all registered agents for their deploy units. 
 
-The agent must provide a HTTP url resource for **/units/list** which should return something like this:
+The agent must provide a HTTP GET resource at **/units/list** which should return something like this:
 ```json
 [
   {
@@ -34,5 +34,45 @@ The agent must provide a HTTP url resource for **/units/list** which should retu
     "hasDeployParameters": false, // optional
     "actions": [ "Stop", "Start"] // optional
   }
+]
+```
+
+The agents must also provide a HTTP GET resource at **/versions/{unitname}** that should return for example:
+```json
+[
+  {
+    "version": "1.2.3", // required
+    "branch": "master", // optional
+    "commit": "cc67fe09c01d456", // optional
+    "id": "some unique string for this version", // required
+    "timestamp": "2012-04-06", // optional
+  }
+]
+```
+
+The agents must also provide a HTTP POST resource at **//deploy/deploy** that should take a json document like this: 
+```json
+[
+  {
+    "unitName": "name of unit to deploy", // required
+    "versionId": "id of version to deploy", // required
+    "userId": "some user id string", // optional
+    "userName": "some user name", // optional
+    "parameters": {  // optional, can be any json object
+    }
+  }
+]
+```
+
+The agent can optionally provide a HTTP GET resource at **/deploylog/list/{unitName}** and return something like this:
+```json
+[
+  "timestamp": "2013-05-10 12:05:20",
+  "version":  "1.2.3.0", 
+  "commit": "123123123", // optional
+  "branch": "master",  // optional
+  "status": "DeployFailed" // or "Success", 
+  "userId": "userId" // optional
+  "username": "username" // optional
 ]
 ```
