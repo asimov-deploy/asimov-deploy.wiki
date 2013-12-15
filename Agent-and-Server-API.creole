@@ -3,7 +3,8 @@ If you want to write your own deploy agent. This page documents the agent <--> s
 1. First the agents needs to register with the deploy server, this is done through the heartbeat that 
 agents send to the central deploy server. 
 
-The agents do this by regularly sending a heartbeat to **http://url.to.deploy.web.server/agent/heartbeat** 
+The agents do this by regularly sending a heartbeat to **http://url.to.deploy.web.server/agent/heartbeat
+
 ```json
 {
   "name": "agentName", // required
