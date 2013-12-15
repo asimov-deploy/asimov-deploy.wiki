@@ -1,3 +1,3 @@
 * [[Home]]
 * [[Getting Started]]
-* [[Agent-Deploy-Server-API]]
+* [[Agent Deploy Server API]]
