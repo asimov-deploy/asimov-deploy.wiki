@@ -46,7 +46,7 @@ Here you can change port and authentication options. If you only want to use loc
 node app.js
 ```
 
-Open the website (localhost:3333 if you are running locally and have not changed the port in the config file) and it should show the Asimov Deploy UI but not have any agents in the list. How to install a Deploy Agent is described further down. 
+Open the website (localhost:3333 if you are running locally and have not changed the port in the config file) and  login with the local account or with your Google account. The Asimov Deploy UI will not have any agents in the list as we have not installed any agents yet. How to install a Deploy Agent is described further down. 
 
 Note: If you change the config file then you will have to restart the node web server to see the changes. Ctrl-C and then run the ```node app.js``` command again.
 
@@ -110,7 +110,7 @@ Do not forget to change the PackageSources->Builds variable to where the builds 
 ### Running the deploy agent
 Go back to the root directory for the deploy agent and run the following command:
 
-```bash
+```
 AsimovDeploy.WinAgent.exe install -username:Domain\username -password:somepassword
 ```
 
@@ -122,6 +122,7 @@ If you have problems with UAC on Windows then use the sudo switch:
 AsimovDeploy.WinAgent.exe install --sudo
 ```
 
+
 If it fails to start automatically due to permission problems then run:
 
 ```bash
@@ -131,3 +132,61 @@ AsimovDeploy.WinAgent.exe start --sudo
 Now go back to Deploy UI website (localhost:3333) and you should see the Deploy Agent on the Dashboard tab.
 
 Note: If you make changes to the config file after starting the service then you will have to restart the service. It can be found in the Services.msc management console.
+
+## Deploying
+
+In the Asimov Deploy check the deploy agent that you want to deploy to and some options should appear. If you press the Deploy button the Asimov Deploy agent fetches a list of builds from the folder specified in the config file.You can then choose which build to deploy from this list.
+
+Note: If the folder is empty then you will get an IO exception in the console in the Asimov UI.
+
+A build is a normal zip file with a defined filename. Here's an example:
+
+    NameOfApp-v13.121.0.1-[my_branch_name]-[b6e2d61].CI.zip
+
+Asimov will parse out the version number (-v and then version number), branch name and commit number (the git commit hash, b6e2d61, in this example).
+
+If you place a zip with this filename format in your drop folder/package source folder then the Asimov UI should make it available in the build list.
+
+There are a few different type of deployments that Asimov can carry out. We'll start with a simple Windows Service.
+
+### Deploying a Windows Service
+
+In the config file above we have defined a unit that we want to deploy to. 
+
+```json
+"Type": "WindowsService"
+```
+
+It is of the type Windows Service and has the name MyApp. When one of the builds is chosen to be deployed via the Asimov Deploy UI, the Deploy Agent will then try to:
+
+- locate a windows service named MyApp
+- stop the service
+- remove the previous contents
+- copy in the contents of the zip file
+- start the service again
+
+### Deploying a Web Site
+
+Another unit type is WebSite. This deploys a zip file to an IIS website. The config for the unit might look like this:
+
+```json
+{
+	"Name":				"AWebSite",
+	"Type":				"WebSite",
+
+	"PackageInfo":		{ "Source": "Website.Drops" },
+
+	"SiteName":			"AWebSite",
+	"SiteUrl":			"http://localhost:8181",
+}
+```
+
+The steps taken are:
+
+- locates the website
+- stops the application pool
+- removes all the files in the website folder
+- copies the contents of the zip file to the website folder
+- starts the application pool
+
+There are two more types of deploys, PowerShell and FileCopy which are described in detail in [[Deployment Units]].
