@@ -42,6 +42,7 @@ Before you start the web server open the config.json file in the root of the ins
 Here you can change port and authentication options. If you only want to use local users defined under "auth-local" remove the "auth-google" option. Likewise if you only want to use google accounts remove the "auth-local" property. Specify users or google account emails that should be allowed to use the deploy ui. 
 
 As of version 0.7.0 google authentication can use OAuth2, which needs to be configured on https://console.developers.google.com in two steps:
+
 1. Create a new client id under "APIs & auth/Credentials"
 2. Enable the Google+ API under "APIs & auth/APIs"
 
