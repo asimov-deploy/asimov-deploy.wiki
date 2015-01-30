@@ -32,19 +32,21 @@ Before you start the web server open the config.json file in the root of the ins
 	},
 	"auth-google": {
 		"emails": [ "some_user_email_change_this@gmail.com" ],
-                "clientID": "clientID from https://console.developers.google.com",
-                "clientSecret": "clientSecret from https://console.developers.google.com",
-                "callbackURL": "callbackURL entered in https://console.developers.google.com, example http://your-host.com/auth/google/callback"
+		"clientID": "clientID from https://console.developers.google.com",
+		"clientSecret": "clientSecret from https://console.developers.google.com",
+		"callbackURL": "callbackURL entered in https://console.developers.google.com, example http://your-host.com/auth/google/callback"
 	}
 }
 ```
 
 Here you can change port and authentication options. If you only want to use local users defined under "auth-local" remove the "auth-google" option. Likewise if you only want to use google accounts remove the "auth-local" property. Specify users or google account emails that should be allowed to use the deploy ui. 
 
-As of version 0.7.0 google authentication can use OAuth2, which needs to be configured on https://console.developers.google.com in two steps:
+As of version 0.7.0 of Asimov deploy, google authentication can use OAuth2. It needs to be configured as follows:
 
-1. Create a new client id under "APIs & auth/Credentials"
+1. Go to https://console.developers.google.com, select a project or create a new one
 2. Enable the Google+ API under "APIs & auth/APIs"
+3. Create a new client id under "APIs & auth/Credentials"
+4. Enter the credentials in the auth-google section of your asimov config file
 
 ### Start the  Web Server
 
