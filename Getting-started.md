@@ -33,8 +33,8 @@ Before you start the web server open the config.json file in the root of the ins
 	"auth-google": {
 		"emails": [ "some_user_email_change_this@gmail.com" ],
                 "clientID": "clientID from https://console.developers.google.com",
-		"clientSecret": "clientSecret from https://console.developers.google.com",
-		"callbackURL": "callbackURL entered in https://console.developers.google.com, example http://your-host.com/auth/google/callback"
+                "clientSecret": "clientSecret from https://console.developers.google.com",
+                "callbackURL": "callbackURL entered in https://console.developers.google.com, example http://your-host.com/auth/google/callback"
 	}
 }
 ```
