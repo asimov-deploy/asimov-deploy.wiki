@@ -87,7 +87,7 @@ The Deploy Agent is located in a separate repository, asimov-deploy-winagent, un
 The distribution zip file contains a zip file named Asimov.WinAgent-v*, extract this zip file to an installation folder on the machine where you wish to deploy applications. 
 
 ### Configuring the deploy agent
-The installation directory where you unziped the agent should contain a ConfigFiles folder containing a single file named config.empty.json. Rename this file to config.json. 
+The installation directory where you unzipped the agent should contain a ConfigFiles folder containing a single file named config.empty.json. Rename this file to config.json. 
 
 Minimal config file: 
 
