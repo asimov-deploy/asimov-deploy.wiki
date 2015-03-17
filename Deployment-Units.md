@@ -1,6 +1,6 @@
 #Deployment Units
 
-Asimov supports five different deployment types for the Windows Agent. These are called Deployment Units. These units are defined in the Asimov config file. See example config file at bottom.
+Asimov supports five different deployment types for the Windows Agent. These are called Deployment Units. These units are defined in the Asimov config file. See example config file at bottom or [[Deploy Agent Configuration]] for more details.
 
 ## WindowsService
 
