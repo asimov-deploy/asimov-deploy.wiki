@@ -123,7 +123,7 @@ This executes a PowerShell script.
 
 A basic Deployment Unit that just copies files to a target.
 
-### An example config file for web servers
+### An example config file for a Deploy Agent
 
 ```json
 {
