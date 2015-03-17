@@ -1,3 +1,5 @@
 * [[Home]]
 * [[Getting Started]]
+* [[Deployment Units]]
 * [[Agent and Server API]]
+* [[Linux setup]]
