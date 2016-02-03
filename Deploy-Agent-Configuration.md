@@ -26,9 +26,9 @@ The general principle is that all config files are copied to every agent and the
 
 Environment config files are placed in the same directory, the ConfigFiles subfolder. The filename structure has to be in this form:
 
-config.environment.config
+config.environment.json
 
-e.g. config.test.config
+e.g. config.test.json
 
 The environment value is then matched like this in the config.json file:
 
